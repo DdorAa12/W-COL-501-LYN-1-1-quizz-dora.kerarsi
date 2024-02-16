@@ -1,17 +1,28 @@
+function rep(elem, val) {
+    if (val == 'true') {
+        elem.style.backgroundColor = 'green';
+    }
+    else {
+        elem.style.backgroundColor = 'red';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+
+
     let json = fetch('./document.json')
         .then(response => {
             let json = response
             return response.json();
         })
         .then(jsondata => {
-
+            console.log(jsondata);
             jsondata.forEach(element => {
-                question = document.createElement('h2');
+                question = document.createElement('p');
                 question.innerHTML = element['question'];
                 this.body.append(question);
                 reponse = element['reponses'];
-                let i = 0;
+                let i = 1;
                 reponse.forEach(elem => {
                     button = document.createElement('button');
                     button.innerHTML = elem;
@@ -23,6 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         button.value = "false"
                     )
                     i++
+                    button.onclick = rep(button, button.value);
                     question.append(button);
                 });
             });
@@ -30,24 +42,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
 
-    allrep = document.getElementsByTagName('button');
-    tab = Array(allrep);
-    console.log(tab);
-    tab.forEach(element => {
-        console.log('test');
-        element.addEventListener('click', function () {
-            if (element.value == true) {
-                element.style.backgroundColor = 'green';
-            }
-            else {
-                element.style.backgroundColor = 'red';
-            }
-        })
-
-    })
-
-
 })
+
+
 
 
 

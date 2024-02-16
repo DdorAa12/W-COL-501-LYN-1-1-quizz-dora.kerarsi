@@ -1,9 +1,9 @@
-function rep(elem, val) {
+function rep(b, val) {
     if (val == 'true') {
-        elem.style.backgroundColor = 'green';
+        b.style.backgroundColor = 'green';
     }
     else {
-        elem.style.backgroundColor = 'red';
+        b.style.backgroundColor = 'red';
     }
 }
 
@@ -34,17 +34,31 @@ document.addEventListener('DOMContentLoaded', function () {
                         button.value = "false"
                     )
                     i++
-                    button.onclick = rep(button, button.value);
                     question.append(button);
                 });
             });
 
 
-        });
-
-})
 
 
 
+        })
+    allrep = document.getElementsByTagName('button');
+    allrep = Array(allrep);
+
+    for (let i; i = length.allrep; i--) {
+        allrep[i].onclick = function () {
+            if (val == 'true') {
+                allrep[i].style.backgroundColor = 'green';
+            }
+            else {
+                allrep[i].style.backgroundColor = 'red';
+            }
+
+        }
+    }
+
+
+});
 
 
